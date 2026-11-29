@@ -335,19 +335,19 @@ const openInvitation = () => {
           </section>
 
           {/* Etiquette */}
-          <section>
-            <Reveal className="mx-auto grid max-w-sm grid-cols-2 gap-2.5">
-              {RULES.map(({ icon: Icon, label }) => (
-                <div
-                  key={label}
-                  className="glass-card flex flex-col items-center gap-2 px-2 py-5 text-center"
-                >
-                  <Icon className="size-5 text-gold" />
-                  <span className="text-xs leading-relaxed text-sand">{label}</span>
-                </div>
-              ))}
-            </Reveal>
-          </section>
+          <section className="flex justify-center">
+  <Reveal className="mx-auto grid max-w-sm grid-cols-2 place-items-center gap-2.5">
+    {RULES.map(({ icon: Icon, label }) => (
+      <div
+        key={label}
+        className="glass-card flex w-full flex-col items-center justify-center gap-2 px-2 py-5 text-center"
+      >
+        <Icon className="size-5 text-gold" />
+        <span className="text-xs leading-relaxed text-sand">{label}</span>
+      </div>
+    ))}
+  </Reveal>
+</section>
 
           {/* Groom's message */}
           <section className="text-center">
