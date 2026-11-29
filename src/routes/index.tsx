@@ -97,7 +97,6 @@ export const Route = createFileRoute("/")({
 
 
 const RULES = [
-  { icon: Clock, label: "‏ حفل الزفاف للرجال والنساء منفصل في نفس التوقيت" },
   { icon: Lock, label: "الدعوة خاصة" },
 ];
 
