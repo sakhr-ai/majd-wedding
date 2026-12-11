@@ -335,19 +335,40 @@ const openInvitation = () => {
           </section>
 
           {/* Etiquette */}
+
 <section className="flex w-full justify-center">
-  <Reveal className="mx-auto flex w-full max-w-sm justify-center">
-    {RULES.map(({ icon: Icon, label }) => (
-      <div
-        key={label}
-        className="glass-card flex w-40 flex-col items-center justify-center gap-3 px-4 py-6 text-center"
-      >
-        <Icon className="size-6 text-gold" />
-        <span className="text-xs leading-relaxed text-sand">
-          {label}
-        </span>
-      </div>
-    ))}
+  <Reveal className="mx-auto flex w-full justify-center">
+    {RULES.map(({ icon: Icon, label }) => {
+      const isPrivate = label === "الدعوة خاصة";
+
+      return (
+        <div
+          key={label}
+          className={`
+            glass-card flex flex-col items-center justify-center
+            text-center gap-4
+            rounded-3xl
+            transition-all duration-500
+            ${
+              isPrivate
+                ? "w-44 min-h-44 px-6 py-8 scale-110 z-10"
+                : "w-40 px-4 py-6"
+            }
+          `}
+        >
+          <Icon
+            className={`
+              text-gold transition-all duration-500
+              ${isPrivate ? "size-9" : "size-6"}
+            `}
+          />
+
+          <span className="text-sm leading-relaxed text-sand">
+            {label}
+          </span>
+        </div>
+      );
+    })}
   </Reveal>
 </section>
 
