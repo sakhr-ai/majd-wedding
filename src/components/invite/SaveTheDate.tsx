@@ -2,7 +2,7 @@ import { CalendarPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { eventOffsetHours, googleCalendarUrl, invitation } from "@/lib/invitation";
 
-const WEEK = ["ح", "ن", "ث", "ر", "خ", "ج", "س"];
+const WEEK = ["أح"،"أث"،"ث", "أر", "خ", "ج", "س"];
 const MONTHS = [
   "January",
   "February",
