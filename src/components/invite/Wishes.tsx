@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Send } from "lucide-react";
+import { ChevronDown, ChevronUp, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,10 @@ export function Wishes() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [showAllWishes, setShowAllWishes] = useState(false);
+
+  const allWishes = wishes.data ?? [];
+  const visibleWishes = showAllWishes ? allWishes : allWishes.slice(0, 3);
 
   const mutation = useMutation({
     mutationFn: async (input: { name: string; message: string }) => {
@@ -69,12 +73,32 @@ export function Wishes() {
         {wishes.data?.length === 0 && (
           <p className="text-center text-sm text-muted-foreground">كن أول من يهنئ العروسين</p>
         )}
-        {wishes.data?.map((w) => (
+        {visibleWishes.map((w) => (
           <figure key={w.id} className="glass-card rounded-2xl px-5 py-4">
             <blockquote className="text-[15px] leading-relaxed text-ivory">{w.message}</blockquote>
             <figcaption className="mt-2 text-xs text-gold">— {w.name}</figcaption>
           </figure>
         ))}
+        {allWishes.length > 3 && (
+          <button
+            type="button"
+            aria-expanded={showAllWishes}
+            onClick={() => setShowAllWishes((shown) => !shown)}
+            className="flex w-full items-center justify-center gap-2 py-2 text-sm text-gold transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            {showAllWishes ? (
+              <>
+                <ChevronUp className="size-4" />
+                عرض أقل
+              </>
+            ) : (
+              <>
+                <ChevronDown className="size-4" />
+                عرض كل التهاني ({allWishes.length - 3})
+              </>
+            )}
+          </button>
+        )}
       </div>
     </div>
   );
