@@ -29,8 +29,7 @@ export const invitation = {
    groomMessage:
     "يسعدنا ويشرّفنا حضوركم ومشاركتكم فرحتنا في يوم زفافنا، فوجودكم يعني لنا الكثير ويزيد فرحتنا جمالاً. ولا نرجو منكم سوى دعوة صادقة من القلب، بأن يبارك الله لنا ويجمع بيننا على المحبة والمودة.",
 } as const;
-
-export const mapsUrl = `https://share.google/ksn3np8sjY1sYUi2Q${encodeURIComponent(invitation.mapQuery)}`;
+export const mapsUrl = "https://share.google/ksn3np8sjY1sYUi2Q";
 export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(invitation.mapQuery)}&output=embed`;
 
 /** Hour offset baked into `dateISO` (e.g. +01:00 -> 1), so the page shows the venue's clock. */
